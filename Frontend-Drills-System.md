@@ -69,9 +69,27 @@ Multiple-choice questions about framework concepts. Scoring includes:
 - localStorage-based leaderboard per framework
 
 ### 3. Training Mode
-Individual problem selection. Same problems as Drill but picked one at a time for focused practice.
+Individual problem selection. 460 problems across all 4 frameworks, each with hints, a real-world context example, and auto-generated starter code.
 
-**Real-World Context Examples:** All 460 training problems now include a `realWorldExample` field—a short sentence explaining why each pattern matters in real-world applications. This is displayed as a blue callout below the problem description on the training page to help learners understand the practical importance of each drill.
+**Starter code generation (`generateTrainingStarter`):**
+When a training problem loads, the editor is pre-populated with scaffold code derived from the problem's `sample` solution and `hints`:
+1. Hints are rendered as numbered comments at the top (e.g. `// 1. Use ternary operator`)
+2. The sample's first line is parsed to detect structural patterns:
+   - **Arrow function** (`const fn = (args) => { ... }`) — outputs the function signature with `// Your code here` placeholder
+   - **Traditional function** (`function fn(args) { ... }`) — same treatment
+   - **Single-line arrow** (`const fn = (args) => expr`) — expanded to block form with placeholder
+   - **Expressions / decorators / HTML** — hints-only (no structural scaffold)
+3. The Reset button restores this starter code (not an empty editor)
+
+**Real-World Context Examples:** All 460 training problems include a `realWorldExample` field — a short sentence explaining why each pattern matters in real-world applications. Displayed as a blue callout below the problem description.
+
+**Comprehensive audit (2026-02):**
+All 460 problems across React, Angular, Vue, and Native JS were audited for:
+- Accurate problem text (no "Implement X" when `setupCode` provides X)
+- Correct rendering behavior claims (e.g. React's falsy value rules)
+- API name consistency between text and sample code
+- Validator correctness (object literals with semicolons, comment filtering)
+- Angular patterns accepting TypeScript idioms (`!` definite assignment, any variable name)
 
 **Coverage:**
 - React: 116 problems with real-world examples

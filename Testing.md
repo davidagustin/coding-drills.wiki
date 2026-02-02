@@ -27,15 +27,25 @@ Configuration: `vitest.config.ts` with two projects:
 | `hooks/__tests__/useDrill.test.tsx` | Drill hook: session management, answer checking, streaks |
 | `hooks/__tests__/useQuiz.test.tsx` | Quiz hook: question flow, scoring, time bonuses |
 
+**Total:** 65 test files, 13,687 tests
+
+### Additional Test Files
+
+| File | What it tests |
+|------|--------------|
+| `lib/__tests__/frontend-drills-validation.test.ts` | All 460 frontend drill sample solutions produce correct expected output |
+| `lib/__tests__/problems-index.test.ts` | Problem index functions: getProblemsForLanguage, categories, counts, search |
+| `lib/__tests__/complexityProblems.test.ts` | Time/space complexity quiz problem integrity |
+| `lib/problems/__tests__/language-helpers.test.ts` | Language-specific helper functions |
+| `components/__tests__/CodeEditor.test.tsx` | Monaco editor component rendering and behavior |
+
 ### Frontend Drill Sample Validation
 
-A dedicated script validates that all 345 frontend drill sample solutions produce the correct expected output when run through the code runner:
+All 460 frontend drill sample solutions are validated as part of the Vitest suite (`lib/__tests__/frontend-drills-validation.test.ts`). This tests every problem across React, Angular, Vue, and Native JS by executing each `sample` through the validator and comparing the result to `expected`. Run after modifying any problem definitions or the code runner/validator:
 
 ```bash
-npx tsx scripts/test-frontend-samples.ts
+npx vitest run lib/__tests__/frontend-drills-validation.test.ts
 ```
-
-This tests every problem in `react.ts`, `vue.ts`, `native-js.ts`, and non-pattern-validated Angular problems by executing each `sample` through `validateJavaScript()` and comparing the result to `expected`. Run this after modifying any problem definitions or the code runner/validator.
 
 ### Running
 ```bash
@@ -94,6 +104,10 @@ Configuration: `.storybook/main.ts` (nextjs-vite framework)
 | `stories/ProgressBar.stories.tsx` | Progress bar variants |
 | `stories/StatsBar.stories.tsx` | Stats display |
 | `stories/Timer.stories.tsx` | Timer modes |
+| `stories/BackLink.stories.tsx` | Back navigation link |
+| `stories/Navbar.stories.tsx` | Navigation bar states |
+| `stories/LivePreview.stories.tsx` | Live code preview (HTML, CSS, JS, React, Vue, Angular) |
+| `stories/ClearDataDialog.stories.tsx` | Data clearing confirmation dialog |
 
 ### Running
 ```bash
