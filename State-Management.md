@@ -71,6 +71,16 @@ Dynamic route segments provide URL-based state:
 - `[exerciseId]` — Current exercise
 - `[patternId]` — Current UI pattern
 
+## Interview-Recommended Module (`lib/flashcards/interview-recommended.ts`)
+
+Curated interview-recommended method sets for technical screening preparation. Provides static method collections organized by language:
+
+- **JavaScript**: 130+ methods (Array, String, Object, Promise, etc.)
+- **TypeScript**: Superset of JavaScript (all JS methods + TypeScript-specific methods)
+- **Python**: 120+ methods (str, list, dict, tuple, set, etc.)
+
+Used by StudySetup component to filter flashcards for interview prep focus.
+
 ## Feature Flags (`lib/feature-flags.ts`)
 
 OpenFeature SDK with `InMemoryProvider` (development mode). Ready to swap with LaunchDarkly/Flagsmith in production.
