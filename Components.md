@@ -46,7 +46,7 @@
 |-----------|------|-------------|
 | `FlashcardCard` | `components/flashcards/FlashcardCard.tsx` | Card with front/back reveal animation |
 | `ConfidenceRater` | `components/flashcards/ConfidenceRater.tsx` | 3-button rating (Missed/Shaky/Knew It) |
-| `StudySetup` | `components/flashcards/StudySetup.tsx` | Setup phase — sources, categories, deck size, Q&A preview table, Interview Recommended filter |
+| `StudySetup` | `components/flashcards/StudySetup.tsx` | Setup phase — sources, categories (with question count badges), deck size, card-based Q&A preview grid (side-by-side layout on large screens), Interview Recommended filter |
 | `StudyProgress` | `components/flashcards/StudyProgress.tsx` | Progress bar + running tally |
 | `StudySummary` | `components/flashcards/StudySummary.tsx` | Session results with breakdown chart |
 

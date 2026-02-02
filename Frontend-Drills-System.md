@@ -97,7 +97,25 @@ All 460 problems across React, Angular, Vue, and Native JS were audited for:
 - Vue: 114 problems with real-world examples
 - Native JavaScript: 114 problems with real-world examples
 
-### 4. UI Patterns
+### 4. Study Mode
+Self-paced flashcard review for framework knowledge with Q&A card preview.
+
+**Setup phase features:**
+- Source selection (Drills, Training, Quiz, UI Patterns)
+- Category filtering with question count badges per category
+- Difficulty filter
+- Interview Recommended filter
+- Deck size slider
+- Card-based preview grid with side-by-side Question/Answer layout (responsive: stacked on mobile, side-by-side on large screens)
+- Category/Difficulty/Source badge pills for each preview card
+
+**Study session:**
+- Front/back flashcard reveal animation
+- 3-button confidence rating (Missed/Shaky/Knew It)
+- Progress bar with running tally
+- Session summary with breakdown chart
+
+### 5. UI Patterns
 Catalog of real-world UI patterns per framework:
 
 **6 categories:**
@@ -124,7 +142,7 @@ When a pattern has `demoCode.js`, the `skeletonizeDemo()` function creates a lea
 
 This ensures the starter code matches the Live Demo structure so users can cross-reference.
 
-### 5. Cheatsheet
+### 6. Cheatsheet
 6 sections per framework with interactive Monaco editors:
 - Overview, Core Concepts, Key APIs, Common Patterns, Code Examples, Ecosystem
 

@@ -11,8 +11,11 @@
 | `/regex` | `app/regex/page.tsx` | Regex trainer — category selection, drill/practice/playground |
 | `/regex/[problemId]` | `app/regex/[problemId]/page.tsx` | Individual regex problem |
 | `/pattern-quiz` | `app/pattern-quiz/page.tsx` | Algorithm pattern recognition quiz (170 problems) |
-| `/pattern-quiz/study` | `app/pattern-quiz/study/page.tsx` | Algorithm pattern flashcard study (standalone) |
+| `/pattern-quiz/study` | `app/pattern-quiz/study/page.tsx` | Algorithm pattern flashcard study |
 | `/links` | `app/links/page.tsx` | External links / other projects |
+
+**Pattern Quiz Layout:** `app/pattern-quiz/layout.tsx` provides a Quiz/Study navigation bar with icons and active state highlighting (matching the language/framework layout style).
+
 | `/sitemap.xml` | `app/sitemap.ts` | Dynamic sitemap for SEO |
 | `/robots.txt` | `app/robots.ts` | Robots rules (allow all except /api/, /_next/) |
 
