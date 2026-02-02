@@ -27,6 +27,16 @@ Configuration: `vitest.config.ts` with two projects:
 | `hooks/__tests__/useDrill.test.tsx` | Drill hook: session management, answer checking, streaks |
 | `hooks/__tests__/useQuiz.test.tsx` | Quiz hook: question flow, scoring, time bonuses |
 
+### Frontend Drill Sample Validation
+
+A dedicated script validates that all 345 frontend drill sample solutions produce the correct expected output when run through the code runner:
+
+```bash
+npx tsx scripts/test-frontend-samples.ts
+```
+
+This tests every problem in `react.ts`, `vue.ts`, `native-js.ts`, and non-pattern-validated Angular problems by executing each `sample` through `validateJavaScript()` and comparing the result to `expected`. Run this after modifying any problem definitions or the code runner/validator.
+
 ### Running
 ```bash
 pnpm test              # Run all unit tests

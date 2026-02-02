@@ -55,7 +55,11 @@ Each framework has a config in `config.ts`:
 ## Learning Modes
 
 ### 1. Drill Mode
-Users type framework-specific code from memory. Validated using `validPatterns` regex arrays. Data in `problems/[framework].ts`.
+Users type framework-specific code from memory. Data in `problems/[framework].ts`.
+
+**Validation:** JavaScript/TypeScript problems are executed via `validateJavaScript()` in `lib/codeValidator.ts`, which supports both single-expression answers (e.g. `arr.map(x => x * 2)`) and multi-statement code (e.g. `const result = arr.filter(...)\nresult`). The validator automatically detects statements (`const`, `let`, `function`, etc.) and captures the return value of the last expression. Angular problems use `validPatterns` regex arrays for pattern-based validation instead of code execution.
+
+TypeScript type annotations are stripped before execution via `stripTypeScriptAnnotations()` in `lib/codeRunner.ts`, using a `looksLikeTypeAnnotation()` heuristic to distinguish types (`: string`) from value expressions (`: item.name`) to avoid corrupting object literals.
 
 ### 2. Quiz Mode
 Multiple-choice questions about framework concepts. Scoring includes:

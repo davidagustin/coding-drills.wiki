@@ -36,6 +36,7 @@
 | Interview problems | 72 algorithm + 28 system design |
 | Regex categories | 7 |
 | Exercise categories | 8 |
+| Frontend drill problems | 345 (all sample-validated) |
 | Learning modes | 8+ (Drill, Quiz, Training, Building Blocks, UI Patterns, Cheatsheet, Interview, Regex) |
 
 ## Tech Stack
