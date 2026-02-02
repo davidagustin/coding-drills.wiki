@@ -14,6 +14,7 @@ lib/problems/
 ├── python.ts             # Python problems
 ├── java.ts, cpp.ts, ...  # 21 more language files
 └── interview-recommended.ts  # Curated interview-essential IDs
+   └── Selective filtering: 14 core pattern categories, excludes hard difficulty
 ```
 
 ### Query Functions
@@ -121,9 +122,11 @@ Character Classes, Quantifiers, Anchors, Groups & Alternation, Lookaround, Commo
 - 72 algorithm problems across 22 patterns
 - 28 system design questions
 - Progressive hint system (4 escalation levels)
+- Frontend drill problems with selective Interview Recommended filter (8 core categories, excludes hard difficulty)
 
 ### Features
 - `InterviewConfig` with adaptive difficulty
 - Conversation management for multi-turn AI interaction
 - Prompt engineering optimized for token efficiency (~30% reduction)
 - WebLLM (local) or OpenAI (cloud) for AI responses
+- Curated Interview Recommended selection (14 core algorithm patterns, 8 core frontend categories, hard difficulty excluded)

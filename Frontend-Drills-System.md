@@ -101,10 +101,13 @@ All 460 problems across React, Angular, Vue, and Native JS were audited for:
 Self-paced flashcard review for framework knowledge with Q&A card preview.
 
 **Setup phase features:**
-- Source selection (Drills, Training, Quiz, UI Patterns)
+- Source selection (Drill Mode Methods, Quiz Questions, UI Patterns)
+  - **Drill Mode Methods:** Questions derived from training problems across all frameworks
+  - **Quiz Questions:** Multiple-choice questions about framework concepts
+  - **UI Patterns:** Pattern-specific questions
 - Category filtering with question count badges per category
 - Difficulty filter
-- Interview Recommended filter
+- Interview Recommended filter (selective: 14 core pattern categories, 8 core frontend categories, excludes hard difficulty)
 - Deck size slider
 - Card-based preview grid with side-by-side Question/Answer layout (responsive: stacked on mobile, side-by-side on large screens)
 - Category/Difficulty/Source badge pills for each preview card
@@ -127,6 +130,7 @@ Catalog of real-world UI patterns per framework:
 - UI Components — buttons, badges, tooltips
 
 **Pattern detail page features:**
+- Inline mode tabs (Study/Quiz modes with `studyHref`/`quizHref` props for seamless navigation)
 - Skeleton starter code extracted from demoCode (setup/structure visible, logic as TODOs)
 - Monaco code editor (editable JS tab, read-only HTML/CSS tabs)
 - Live preview in sandboxed iframe
