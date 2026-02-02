@@ -24,6 +24,7 @@ Supports **24 languages**: javascript, typescript, python, java, cpp, csharp, go
 | `/[language]` | Language landing — mode selection cards |
 | `/[language]/drill` | Drill mode — type code from memory in Monaco Editor |
 | `/[language]/quiz` | Quiz mode — multiple choice (methods, complexity, patterns) |
+| `/[language]/study` | Study mode — self-paced flashcard review with Q&A preview |
 | `/[language]/pattern-quiz` | Algorithm pattern recognition quiz |
 | `/[language]/problems` | Problem browser — filter by category, difficulty, completion |
 | `/[language]/problems/[problemId]` | Individual problem — description, code editor, navigation |
@@ -37,7 +38,7 @@ Supports **24 languages**: javascript, typescript, python, java, cpp, csharp, go
 - Sticky header with breadcrumbs (Coding Drills / [Language])
 - Language icon and framework switcher
 - Docs link (MDN, Python docs, etc.)
-- Mode navigation bar (Drill, Quiz, Training, Building Blocks, etc.)
+- Mode navigation bar (Drill, Quiz, Study, Training, Building Blocks, etc.)
 
 ### Frontend Drills Routes (`/frontend-drills/`)
 
@@ -49,6 +50,7 @@ Supports **4 frameworks**: native-js, react, angular, vue.
 | `/frontend-drills/[framework]` | Framework landing — mode selection cards with counts |
 | `/frontend-drills/[framework]/drill` | Frontend drill mode — type framework code |
 | `/frontend-drills/[framework]/quiz` | Frontend quiz — multiple choice with scoring/leaderboard |
+| `/frontend-drills/[framework]/study` | Study mode — self-paced flashcard review for framework knowledge |
 | `/frontend-drills/[framework]/training` | Problem browser for individual practice |
 | `/frontend-drills/[framework]/training/[problemId]` | Individual frontend training problem |
 | `/frontend-drills/[framework]/ui-patterns` | UI pattern catalog — 6 categories |
@@ -59,7 +61,7 @@ Supports **4 frameworks**: native-js, react, angular, vue.
 - Sticky header with breadcrumbs (Coding Drills / Frontend / [Framework])
 - Framework switcher dropdown
 - Official docs link
-- Mode nav bar (Drill, Quiz, Training, UI Patterns, Cheatsheet)
+- Mode nav bar (Drill, Quiz, Study, Training, UI Patterns, Cheatsheet)
 
 ### API Routes
 

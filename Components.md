@@ -40,6 +40,16 @@
 | `ThemeToggle` | `components/ThemeToggle.tsx` | Dark/light toggle button |
 | `ClearDataDialog` | `components/ClearDataDialog.tsx` | Confirmation dialog for clearing progress data |
 
+## Flashcard / Study Components
+
+| Component | File | Description |
+|-----------|------|-------------|
+| `FlashcardCard` | `components/flashcards/FlashcardCard.tsx` | Card with front/back reveal animation |
+| `ConfidenceRater` | `components/flashcards/ConfidenceRater.tsx` | 3-button rating (Missed/Shaky/Knew It) |
+| `StudySetup` | `components/flashcards/StudySetup.tsx` | Setup phase — sources, categories, deck size, Q&A preview table |
+| `StudyProgress` | `components/flashcards/StudyProgress.tsx` | Progress bar + running tally |
+| `StudySummary` | `components/flashcards/StudySummary.tsx` | Session results with breakdown chart |
+
 ## Specialized Components
 
 | Component | File | Description |

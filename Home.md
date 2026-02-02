@@ -40,8 +40,8 @@
 | Frontend quiz questions | 448 |
 | Frontend UI patterns | 616+ (with starter code and behavioral tests) |
 | Total language problems | 8,126 across 24 languages |
-| Unit tests (Vitest) | 13,687 across 65 test files |
-| Learning modes | 8+ (Drill, Quiz, Training, Building Blocks, UI Patterns, Cheatsheet, Interview, Regex) |
+| Unit tests (Vitest) | 13,995 across 67 test files |
+| Learning modes | 9+ (Drill, Quiz, Study, Training, Building Blocks, UI Patterns, Cheatsheet, Interview, Regex) |
 
 ## Tech Stack
 

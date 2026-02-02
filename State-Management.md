@@ -50,6 +50,7 @@ React Context (global) ──→ Custom Hooks (domain) ──→ localStorage (p
 | `coding-drills-progress` | Solved problems, drill stats, quiz stats |
 | `coding-drills-settings` | User preferences (theme, sound, etc.) |
 | `coding-drills-theme` | Theme choice (dark/light) |
+| `coding-drills-flashcards` | Study mode: card ratings, session history, mastery tracking |
 | `frontend-quiz-leaderboard-{framework}` | Per-framework quiz leaderboard |
 
 ## Storage Module (`lib/storage.ts`)

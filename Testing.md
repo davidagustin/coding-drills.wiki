@@ -26,8 +26,10 @@ Configuration: `vitest.config.ts` with two projects:
 | `lib/__tests__/codeValidator.test.ts` | Additional validator tests |
 | `hooks/__tests__/useDrill.test.tsx` | Drill hook: session management, answer checking, streaks |
 | `hooks/__tests__/useQuiz.test.tsx` | Quiz hook: question flow, scoring, time bonuses |
+| `hooks/__tests__/useFlashcardStudy.test.tsx` | Study hook: rating, persistence, weak cards, prioritization |
+| `lib/flashcards/__tests__/adapters.test.ts` | Flashcard adapters: all 5 sources, ID uniqueness, filtering |
 
-**Total:** 65 test files, 13,687 tests
+**Total:** 67 test files, 13,995 tests
 
 ### Additional Test Files
 
