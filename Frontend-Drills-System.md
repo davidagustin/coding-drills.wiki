@@ -57,7 +57,7 @@ Each framework has a config in `config.ts`:
 ### 1. Drill Mode
 Users type framework-specific code from memory. Data in `problems/[framework].ts`.
 
-**Validation:** JavaScript/TypeScript problems are executed via `validateJavaScript()` in `lib/codeValidator.ts`, which supports both single-expression answers (e.g. `arr.map(x => x * 2)`) and multi-statement code (e.g. `const result = arr.filter(...)\nresult`). The validator automatically detects statements (`const`, `let`, `function`, etc.) and captures the return value of the last expression. Angular problems use `validPatterns` regex arrays for pattern-based validation instead of code execution.
+**Validation:** JavaScript/TypeScript problems are executed via `validateJavaScript()` in `lib/codeValidator.ts`, which supports both single-expression answers (e.g. `arr.map(x => x * 2)`) and multi-statement code (e.g. `const result = arr.filter(...)\nresult`). The validator uses depth-aware statement detection — it tracks `{}`/`()`/`[]` nesting depth so that keywords like `const` inside IIFEs or arrow function bodies are not mistaken for top-level statements. Only statements at depth 0 trigger multi-statement handling and return-value extraction. Angular problems use `validPatterns` regex arrays for pattern-based validation instead of code execution.
 
 TypeScript type annotations are stripped before execution via `stripTypeScriptAnnotations()` in `lib/codeRunner.ts`, using a `looksLikeTypeAnnotation()` heuristic to distinguish types (`: string`) from value expressions (`: item.name`) to avoid corrupting object literals.
 
