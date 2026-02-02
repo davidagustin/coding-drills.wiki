@@ -71,6 +71,14 @@ Multiple-choice questions about framework concepts. Scoring includes:
 ### 3. Training Mode
 Individual problem selection. Same problems as Drill but picked one at a time for focused practice.
 
+**Real-World Context Examples:** All 460 training problems now include a `realWorldExample` field—a short sentence explaining why each pattern matters in real-world applications. This is displayed as a blue callout below the problem description on the training page to help learners understand the practical importance of each drill.
+
+**Coverage:**
+- React: 116 problems with real-world examples
+- Angular: 116 problems with real-world examples
+- Vue: 114 problems with real-world examples
+- Native JavaScript: 114 problems with real-world examples
+
 ### 4. UI Patterns
 Catalog of real-world UI patterns per framework:
 
