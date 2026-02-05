@@ -22,7 +22,7 @@ Configuration: `vitest.config.ts` with two projects:
 | `lib/codeValidator.test.ts` | Drill validation, Unicode normalization, pattern matching |
 | `lib/quizGenerator.test.ts` | Quiz scoring: correct/incorrect, fast bonuses, streak multipliers |
 | `lib/storage.test.ts` | localStorage persistence, SSR safety, export/import |
-| `lib/__tests__/problems-validation.test.ts` | Data integrity across all 24 language problem sets |
+| `lib/__tests__/problems-validation.test.ts` | Data integrity across all 25 language problem sets |
 | `lib/__tests__/codeValidator.test.ts` | Additional validator tests |
 | `hooks/__tests__/useDrill.test.tsx` | Drill hook: session management, answer checking, streaks |
 | `hooks/__tests__/useQuiz.test.tsx` | Quiz hook: question flow, scoring, time bonuses |

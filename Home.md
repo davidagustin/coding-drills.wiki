@@ -1,6 +1,6 @@
 # Coding Drills Wiki
 
-**Coding Drills** is a comprehensive, interactive programming education platform for mastering coding through active recall and hands-on practice. It supports **24 programming languages**, **4 frontend frameworks**, and multiple learning modes.
+**Coding Drills** is a comprehensive, interactive programming education platform for mastering coding through active recall and hands-on practice. It supports **25 programming languages**, **4 frontend frameworks**, and multiple learning modes.
 
 **Live site:** [coding-drills.vercel.app](https://coding-drills.vercel.app)
 
@@ -29,7 +29,7 @@
 
 | Metric | Count |
 |--------|-------|
-| Programming languages | 24 (21 general + 3 database) |
+| Programming languages | 25 (21 general + 4 database) |
 | Frontend frameworks | 4 (React, Angular, Vue, Native JS) |
 | Algorithm visualizations | 100+ |
 | Algorithm pattern problems | 170 |
@@ -39,7 +39,7 @@
 | Frontend drill problems | 460 (all sample-validated, with real-world context examples) |
 | Frontend quiz questions | 448 |
 | Frontend UI patterns | 616+ (with starter code and behavioral tests) |
-| Total language problems | 8,126 across 24 languages |
+| Total language problems | 8,280+ across 25 languages |
 | Unit tests (Vitest) | 13,995 across 67 test files |
 | Learning modes | 9+ (Drill, Quiz, Study, Training, Building Blocks, UI Patterns, Cheatsheet, Interview, Regex) |
 
