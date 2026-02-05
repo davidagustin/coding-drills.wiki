@@ -1,127 +1,136 @@
 # Contributing
 
-## Adding a New Programming Language
+Contributions are welcome! This guide covers the key patterns and processes for contributing to Coding Drills.
 
-1. **Add to types:** Add the language ID to `LanguageId` in `lib/types.ts`
-2. **Add to language registry:** Add config entry in `lib/languages.ts` (name, icon, color, categories, extension, Monaco language ID)
-3. **Add route config:** Add to `app/[language]/config.ts` (color, version, docs URL)
-4. **Create problem file:** Create `lib/problems/[lang].ts` with problems following the `Problem` interface
-5. **Register problems:** Import and add to `lib/problems/index.ts` registry
-6. **Create cheatsheet:** Create `lib/cheatsheets/[lang].ts`
-7. **Add methods (optional):** Create `lib/methods/[lang].ts` for method reference
+## Adding a New Language
+
+When adding a new programming or database language, you must update **all** the locations listed below. Missing any will cause bugs (wrong language displayed, missing from dropdowns, broken modes).
+
+### Checklist: All Languages
+
+| # | File | What to Update |
+|---|------|----------------|
+| 1 | `lib/types.ts` | Add to `LanguageId` union type |
+| 2 | `app/[language]/config.ts` | Add to `SUPPORTED_LANGUAGES` array |
+| 3 | `app/[language]/config.ts` | Add entry to `LANGUAGE_CONFIG` object (name, colors, docsUrl, version) |
+| 4 | `app/[language]/config.ts` | If database language: add to `isDatabaseLanguage()` function |
+| 5 | `app/[language]/drill/page.tsx` | Add to local `SUPPORTED_LANGUAGES` array (~line 292) |
+| 6 | `app/[language]/drill/page.tsx` | Add to `problemLoaders` object (~line 126) |
+| 7 | `lib/problems/{language}.ts` | Create problems file with `{language}Problems` export |
+| 8 | `lib/problems/index.ts` | Import and export the new problems array |
+| 9 | `lib/cheatsheets/{language}.ts` | Create cheatsheet file with `{language}Cheatsheet` export |
+| 10 | `lib/cheatsheets/index.ts` | Import and add to `cheatsheetsByLanguage` map |
+| 11 | `lib/methods/{language}.ts` | Create methods file (programming languages only) |
+| 12 | `lib/methods/index.ts` | Import and export (programming languages only) |
+
+### Checklist: Database Languages Only
+
+Database languages (PostgreSQL, MySQL, MongoDB, Redis) have additional requirements:
+
+| # | File | What to Update |
+|---|------|----------------|
+| 13 | `app/[language]/LanguageSwitcher.tsx` | Add to `DATABASE_LANGUAGES` array (~line 33) |
+| 14 | `lib/codeValidator.ts` | Add to local `isDatabaseLanguage` check (~line 494) |
+| 15 | `e2e/problems/all-problems-validation.spec.ts` | Add to `DATABASE_LANGUAGES` array and `EXPECTED_DATABASE_COUNTS` |
+| 16 | `lib/__tests__/config.test.ts` | Add test case for `isDatabaseLanguage('{language}')` |
+
+### Database vs Programming Languages
+
+Database languages have different behavior:
+
+| Feature | Programming Languages | Database Languages |
+|---------|----------------------|-------------------|
+| **Drill Mode** | Method-based problems | Query-based problems |
+| **Quiz Mode** | Methods + complexity | Redirects to Study |
+| **Study Mode** | Methods, complexity, patterns | Cheatsheet-based flashcards |
+| **Building Blocks** | Available | Not available |
+| **Reference** | Available | Not available |
+| **AI Interview** | Available | Not available |
+| **Navbar modes** | All modes | Filtered (no exercises, reference, interview) |
+
+### Verification
+
+After adding a new language, run these checks:
+
+```bash
+pnpm typecheck                    # No TypeScript errors
+pnpm test lib/__tests__/config    # Config tests pass
+pnpm build                        # Build succeeds
+```
+
+Then manually verify:
+
+1. **Language Switcher**: Language appears in the dropdown under the correct category
+2. **Homepage**: `/{language}` shows correct name, icon, and colors
+3. **Drill Mode**: `/{language}/drill` loads the correct problems (not JavaScript)
+4. **Cheatsheet**: `/{language}/cheatsheet` displays content
+5. **Study Mode**: `/{language}/study` shows appropriate sources (cheatsheet for DB languages)
+6. **Navbar**: For database languages, only shows: Drill, Quiz, Study, Problems, Regex, Cheatsheet
+
+### Why So Many Files?
+
+The codebase has some duplicated language lists for historical and performance reasons:
+
+- **Code-splitting**: `problemLoaders` uses dynamic imports to lazy-load only the needed language
+- **Type safety**: Local arrays are typed as `LanguageId[]` for compile-time checks
+- **Test isolation**: E2E tests have their own constants to avoid importing app code
+
+The central config (`app/[language]/config.ts`) is the **source of truth**. Other files have local copies that must stay in sync. A future refactor could consolidate these using a shared constant, but for now, follow the checklist above.
+
+---
 
 ## Adding New Problems
 
-Add problems to the appropriate `lib/problems/[lang].ts` file:
+Problems follow the `Problem` interface defined in `lib/types.ts`:
 
 ```typescript
-{
-  id: 'unique-id',
-  title: 'Problem Title',
-  description: 'What to implement',
-  difficulty: 'easy' | 'medium' | 'hard',
-  category: 'arrays',
-  solution: 'The correct code',
-  hint: 'A helpful hint',
-  tags: ['array', 'sorting'],
-  // For JS/TS: test cases for execution
-  testCases: [
-    { input: [[1, 2, 3]], expected: 6 }
-  ],
-  // For non-JS/TS: regex patterns for validation
-  validPatterns: [/\.map\(/, /\.reduce\(/],
+interface Problem {
+  id: string;
+  category: string;
+  difficulty: 'easy' | 'medium' | 'hard';
+  title: string;
+  text: string;           // Problem description
+  setup?: string;         // Human-readable setup context
+  setupCode: string;      // Code that runs before user answer
+  expected: unknown;      // Expected output
+  sample: string;         // Sample solution
+  hints?: string[];       // Optional hints
+  validPatterns?: RegExp[]; // Patterns to validate approach
+  tags?: string[];        // Optional categorization tags
 }
 ```
 
-## Adding New Exercises
+### Anti-Hardcoding
 
-Add to `lib/exercises/[lang].ts`:
+All problems should include `validPatterns` to prevent hardcoded answers. The validator checks that user code:
+1. Produces the expected output
+2. Matches at least one valid pattern (uses the intended method/approach)
 
-```typescript
-{
-  id: 'exercise-id',
-  title: 'Exercise Title',
-  category: 'traversal',
-  difficulty: 'beginner',
-  description: 'What to learn',
-  explanation: 'How it works',
-  instructions: ['Step 1: ...', 'Step 2: ...'],
-  starterCode: '// Starter template',
-  solutionCode: '// Complete solution',
-  testCases: [...],
-  hints: ['Hint 1', 'Hint 2'],
-  concepts: ['concept1', 'concept2'],
-}
-```
+---
 
-### Adding a Visualization
-1. Run `pnpm viz:generate <exercise-id>` for boilerplate
-2. Implement the step-through animation in `components/visualizations/<Name>Viz.tsx`
-3. Register in `components/visualizations/index.ts`
+## Adding New Visualizations
 
-## Adding Frontend Drill Content
-
-### New Problems
-Add to `lib/frontend-drills/problems/[framework].ts`
-
-### New Quiz Questions
-Add to `lib/frontend-drills/quiz/[framework].ts`
-
-### New UI Patterns
-Add to `lib/frontend-drills/ui-patterns/[framework].ts`:
-
-```typescript
-{
-  id: 'pattern-id',
-  title: 'Pattern Name',
-  category: 'forms-input',
-  difficulty: 'beginner',
-  description: 'What this pattern teaches',
-  concepts: ['concept1', 'concept2'],
-  framework: 'react',
-  demoCode: {
-    html: '<div id="app"></div>',
-    css: '.container { ... }',
-    js: 'const { useState } = React; ...',
-  },
-}
-```
-
-## Development Workflow
+Use the visualization scripts:
 
 ```bash
-# Install dependencies
-pnpm install
-
-# Start dev server
-pnpm dev
-
-# Run checks before committing
-pnpm typecheck          # TypeScript
-pnpm lint               # ESLint
-pnpm lint:biome         # Biome
-pnpm test               # Unit tests
-pnpm build              # Full build
-
-# Full CI check
-pnpm ci
+pnpm viz:list          # See available exercises
+pnpm viz:next          # Get next tasks
+pnpm viz:generate <id> # Generate boilerplate
 ```
 
-## Code Style
+See `components/visualizations/` for existing patterns. Visualizations use:
+- Shared animation hook (`useAnimationState`)
+- Shared controls component (`AnimationControls`)
+- Lazy loading via dynamic imports
 
-- **Formatting:** Biome (auto-fixed on commit)
-- **Linting:** ESLint with Next.js presets (auto-fixed on commit)
-- **Types:** TypeScript strict mode — no `any` without good reason
-- **Components:** Functional components with hooks
-- **Naming:** PascalCase for components, camelCase for functions/variables
-- **Files:** kebab-case for non-component files, PascalCase for component files
+---
 
-## Testing Requirements
+## Code Quality
 
-Before submitting changes:
-- [ ] `pnpm typecheck` passes
-- [ ] `pnpm lint` passes
-- [ ] `pnpm test` passes
-- [ ] `pnpm build` succeeds
-- [ ] New features have corresponding tests
-- [ ] Problem data follows the correct interface
+Before submitting:
+
+```bash
+pnpm validate          # typecheck + lint:biome + lint
+pnpm test              # Unit tests (13,995 tests)
+pnpm test:e2e          # E2E tests
+```
