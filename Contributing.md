@@ -41,12 +41,12 @@ Database languages have different behavior:
 | Feature | Programming Languages | Database Languages |
 |---------|----------------------|-------------------|
 | **Drill Mode** | Method-based problems | Query-based problems |
-| **Quiz Mode** | Methods + complexity | Redirects to Study |
+| **Quiz Mode** | Methods + complexity | Not available |
 | **Study Mode** | Methods, complexity, patterns | Cheatsheet-based flashcards |
 | **Building Blocks** | Available | Not available |
 | **Reference** | Available | Not available |
 | **AI Interview** | Available | Not available |
-| **Navbar modes** | All modes | Filtered (no exercises, reference, interview) |
+| **Navbar modes** | All modes | Filtered (no quiz, exercises, reference, interview) |
 
 ### Verification
 
@@ -65,7 +65,7 @@ Then manually verify:
 3. **Drill Mode**: `/{language}/drill` loads the correct problems (not JavaScript)
 4. **Cheatsheet**: `/{language}/cheatsheet` displays content
 5. **Study Mode**: `/{language}/study` shows appropriate sources (cheatsheet for DB languages)
-6. **Navbar**: For database languages, only shows: Drill, Quiz, Study, Problems, Regex, Cheatsheet
+6. **Navbar**: For database languages, only shows: Drill, Study, Problems, Regex, Cheatsheet
 
 ### Why So Many Files?
 
