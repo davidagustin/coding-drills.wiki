@@ -3,15 +3,15 @@
 ## Core Types
 
 ### LanguageId
-24 supported languages:
+25 supported languages:
 ```
 javascript | typescript | python | java | cpp | csharp | go | ruby | c | php |
 kotlin | rust | swift | scala | r | perl | lua | haskell | elixir | dart |
-clojure | postgresql | mysql | mongodb
+clojure | postgresql | mysql | mongodb | redis
 ```
 
 ### Problem
-The universal contract for coding challenges across all 24 languages.
+The universal contract for coding challenges across all 25 languages.
 
 ```typescript
 interface Problem {

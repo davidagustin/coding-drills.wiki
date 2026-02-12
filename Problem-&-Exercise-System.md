@@ -3,7 +3,7 @@
 ## Problem System (`/lib/problems/`)
 
 ### Overview
-The problem system provides coding challenges across **24 programming languages**. Each language has its own data file with problems following the `Problem` interface.
+The problem system provides coding challenges across **25 programming languages**. Each language has its own data file with problems following the `Problem` interface.
 
 ### Structure
 ```

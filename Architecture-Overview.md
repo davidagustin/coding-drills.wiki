@@ -49,14 +49,14 @@ WebLLM runs Llama-3.1-8B-Instruct locally via WebGPU (~3GB first download, cache
 100+ visualization components are individually lazy-loaded via `next/dynamic`. Monaco Editor is also dynamically imported. Initial bundle stays small.
 
 ### 5. Static Generation
-`generateStaticParams()` pre-renders all 24 language pages and 4 framework pages at build time for fast initial loads.
+`generateStaticParams()` pre-renders all 25 language pages and 4 framework pages at build time for fast initial loads.
 
 ## Project Structure
 
 ```
 coding-drills/
 ├── app/                    # Next.js App Router pages
-│   ├── [language]/         # Per-language routes (24 languages)
+│   ├── [language]/         # Per-language routes (25 languages)
 │   ├── frontend-drills/    # Frontend framework routes (4 frameworks)
 │   ├── interview/          # AI mock interview
 │   ├── regex/              # Regex trainer
@@ -68,10 +68,10 @@ coding-drills/
 │   └── navigation/         # Nav components
 ├── hooks/                  # Custom React hooks
 ├── lib/                    # Business logic & data
-│   ├── problems/           # 24 language problem sets
+│   ├── problems/           # 25 language problem sets
 │   ├── exercises/          # Building Blocks exercises
 │   ├── methods/            # Method reference data
-│   ├── cheatsheets/        # 24 language cheatsheets
+│   ├── cheatsheets/        # 25 language cheatsheets
 │   ├── frontend-drills/    # Frontend drill system
 │   ├── regexTrainer/       # Regex trainer engine
 │   ├── interview/          # AI interview system

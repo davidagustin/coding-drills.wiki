@@ -6,7 +6,7 @@
 
 | Route | File | Description |
 |-------|------|-------------|
-| `/` | `app/page.tsx` | Home page — hero section, 24-language grid, feature cards |
+| `/` | `app/page.tsx` | Home page — hero section, 25-language grid, feature cards |
 | `/interview` | `app/interview/page.tsx` | AI mock interview landing (standalone) |
 | `/regex` | `app/regex/page.tsx` | Regex trainer — category selection, drill/practice/playground |
 | `/regex/[problemId]` | `app/regex/[problemId]/page.tsx` | Individual regex problem |
@@ -21,7 +21,7 @@
 
 ### Per-Language Routes (`/[language]/`)
 
-Supports **24 languages**: javascript, typescript, python, java, cpp, csharp, go, ruby, c, php, kotlin, rust, swift, scala, r, perl, lua, haskell, elixir, dart, clojure, postgresql, mysql, mongodb.
+Supports **25 languages**: javascript, typescript, python, java, cpp, csharp, go, ruby, c, php, kotlin, rust, swift, scala, r, perl, lua, haskell, elixir, dart, clojure, postgresql, mysql, mongodb, redis.
 
 | Route | Description |
 |-------|-------------|

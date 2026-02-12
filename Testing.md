@@ -100,7 +100,7 @@ Configuration: `.storybook/main.ts` (nextjs-vite framework)
 | Story | Component |
 |-------|-----------|
 | `stories/DifficultyBadge.stories.tsx` | Difficulty badges in all states |
-| `stories/LanguageIcon.stories.tsx` | Language icons for all 24 languages |
+| `stories/LanguageIcon.stories.tsx` | Language icons for all 25 languages |
 | `stories/LoadingSpinner.stories.tsx` | Loading states |
 | `stories/MethodCard.stories.tsx` | Method cards |
 | `stories/ProgressBar.stories.tsx` | Progress bar variants |
